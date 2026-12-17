@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXPIM | Управленческая аналитика</title>
+  <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-inner"><a class="brand" href="/">EXPIM <span>УПРАВЛЕНЧЕСКАЯ АНАЛИТИКА</span></a><span class="badge">Прототип · тестовые данные</span></div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">Ozon + Wildberries</p><h1>Продажи и прибыль</h1><p class="lead">От выручки до партии закупки: продажи, расходы и остатки в одном отчёте.</p></div><div class="actions"><button type="button" class="secondary" data-open="receipt">+ Поступление</button><button type="button" class="primary" data-open="sale">+ Продажа</button></div></section>
+<form id="filters" class="filters" aria-label="Фильтры отчёта">
+ <label>Начало периода<input name="start" type="date" value="2026-12-01" required></label>
+ <label>Конец периода<input name="end" type="date" value="2026-12-31" required></label>
+ <label>Товар<select name="product" id="product-filter"><option value="">Все товары</option></select></label>
+ <label>Площадка<select name="marketplace"><option value="">Все площадки</option><option value="Ozon">Ozon</option><option value="WB">Wildberries</option></select></label>
+ <button class="secondary" type="submit">Применить</button>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="report" hidden>
+<section aria-label="Основные показатели" class="kpis" id="kpis"></section>
+<div class="split">
+<section class="panel"><div class="section-head"><div><h2>Прибыль по товарам</h2><p>После себестоимости и расходов площадки</p></div></div><div class="table-wrap"><table><thead><tr><th>Товар</th><th>Выручка</th><th>Прибыль</th><th>Маржа</th></tr></thead><tbody id="by-product"></tbody></table></div></section>
+<section class="panel"><div class="section-head"><div><h2>Расходы по площадкам</h2><p>Не включая себестоимость</p></div></div><div class="table-wrap"><table><thead><tr><th>Площадка</th><th>Комиссия</th><th>Логистика</th><th>Реклама</th><th>Всего</th></tr></thead><tbody id="by-platform"></tbody></table></div></section>
+</div>
+<section class="panel"><div class="section-head"><div><h2>Продажи и расчёт FIFO</h2><p>Раскройте строку, чтобы увидеть партии и расходы конкретной продажи.</p></div></div><div class="table-wrap"><table><thead><tr><th>Дата и продажа</th><th>Площадка</th><th>Товар</th><th>Шт.</th><th>Выручка</th><th>FIFO</th><th>Расходы</th><th>Прибыль</th></tr></thead><tbody id="sales"></tbody></table></div></section>
+<div class="split">
+<section class="panel"><div class="section-head"><div><h2>Остатки на конец периода</h2><p>Общий склад Ozon и Wildberries; площадка не делит остаток.</p></div></div><div class="table-wrap"><table><thead><tr><th>Товар</th><th>Шт.</th><th>Стоимость</th></tr></thead><tbody id="stock"></tbody></table></div></section>
+<section class="panel"><div class="section-head"><div><h2>Поступления за период</h2><p>Закупки учитываются независимо от площадки.</p></div></div><div class="table-wrap"><table><thead><tr><th>Дата</th><th>Товар</th><th>Шт.</th><th>Цена закупки</th><th>Сумма</th></tr></thead><tbody id="receipts"></tbody></table></div></section>
+</div>
+</div>
+<footer>FIFO по общему остатку товара · Налоги и общехозяйственные расходы не включены</footer>
+</main>
+<dialog id="editor" aria-labelledby="editor-title"><form id="movement">
+<div class="section-head"><h2 id="editor-title"></h2><button class="close" type="button" aria-label="Закрыть" id="close">×</button></div>
+<p class="dialog-copy" id="editor-help"></p>
+<div class="form-grid">
+<label>Дата<input name="date" type="date" required></label>
+<label>Товар<select id="entry-product" name="product" required></select></label>
+<label class="sale-only">Площадка<select name="marketplace"><option value="Ozon">Ozon</option><option value="WB">Wildberries</option></select></label>
+<label>Количество, шт.<input name="quantity" type="number" min="1" step="1" value="1" required></label>
+<label><span id="price-label"></span><input name="price" type="number" min="0.01" step="0.01" required></label>
+<label class="sale-only">Комиссия за продажу, ₽<input name="commission" type="number" min="0" step="0.01" value="0"></label>
+<label class="sale-only">Логистика за продажу, ₽<input name="logistics" type="number" min="0" step="0.01" value="0"></label>
+<label class="sale-only">Реклама за продажу, ₽<input name="ads" type="number" min="0" step="0.01" value="0"></label>
+</div><p id="entry-error" role="alert"></p>
+<div class="actions"><button class="primary" type="submit">Сохранить</button></div>
+</form></dialog>
+</body></html>
